@@ -5,31 +5,32 @@
 class Caphe < Formula
   desc "CPU-native compiled security workflow engine"
   homepage "https://github.com/andrew-ships-stuff/caphe"
-  version "0.1.21"
+  version "0.1.29"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/andrew-ships-stuff/caphe/releases/download/v0.1.21/caphe_v0.1.21_darwin_arm64.tar.gz"
-      sha256 "51cb3420d7a500cd198f1e4ba3b564f18283fcd74cfe86d29b5162178f1fbb64"
+      url "https://github.com/andrew-ships-stuff/caphe/releases/download/v0.1.29/caphe_v0.1.29_darwin_arm64.tar.gz"
+      sha256 "30af559323ce0b4db3a7fd36f704302aac09131a4728b2be2fea033007312bb7"
     else
-      url "https://github.com/andrew-ships-stuff/caphe/releases/download/v0.1.21/caphe_v0.1.21_darwin_amd64.tar.gz"
-      sha256 "a7ac275265682c1b2d9df9a236b3515b269c439496e2a0060cd65b99c374643f"
+      url "https://github.com/andrew-ships-stuff/caphe/releases/download/v0.1.29/caphe_v0.1.29_darwin_amd64.tar.gz"
+      sha256 "5b75d9a32a32e80cdab81d26f8b989907c19549ce55a81b2c4e2adef12435cd7"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/andrew-ships-stuff/caphe/releases/download/v0.1.21/caphe_v0.1.21_linux_arm64.tar.gz"
-      sha256 "7d6b782104046acd30887373bba64d4ce3bd76b7b45da1a5007e1ce1d026b0ef"
+      url "https://github.com/andrew-ships-stuff/caphe/releases/download/v0.1.29/caphe_v0.1.29_linux_arm64.tar.gz"
+      sha256 "17e09ade667e51b4d5751b9e30425089a152ef50f937b0775e9a89c8bb00aa2c"
     else
-      url "https://github.com/andrew-ships-stuff/caphe/releases/download/v0.1.21/caphe_v0.1.21_linux_amd64.tar.gz"
-      sha256 "7064d996862c34d9d05184c348685ba06fe271700b8aa6d0440208052a4c0858"
+      url "https://github.com/andrew-ships-stuff/caphe/releases/download/v0.1.29/caphe_v0.1.29_linux_amd64.tar.gz"
+      sha256 "b43200e13406abc8a985f61e77e32911b649aa81ef721bce35ec6d80dc8880c1"
     end
   end
 
   def install
     bin.install "caphe"
+    libexec.install "install-tools.sh"
   end
 
   test do
